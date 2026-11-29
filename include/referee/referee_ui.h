@@ -81,6 +81,7 @@ referee_figure_t referee_ui_text(const char *name, referee_figure_op_t op, uint8
 /** @brief 删除指定名字的图形 */
 referee_figure_t referee_ui_delete(const char *name, uint8_t layer);
 
+/* ==================== */
 /* ==================== 发送（发给本机选手端） ==================== */
 
 /**
@@ -96,6 +97,8 @@ referee_status_t referee_ui_send_text(referee_t *ref, const referee_figure_t *fi
 
 /** @brief 0x0100 删除图层：type 为 REFEREE_LAYER_DELETE_LAYER 时删 layer（0~9），DELETE_ALL 时删全部 */
 referee_status_t referee_ui_send_delete_layer(referee_t *ref, referee_layer_delete_type_t type, uint8_t layer);
+
+/* ==================== */
 
 #ifdef __cplusplus
 }

@@ -157,6 +157,7 @@ typedef struct
 #endif
 } referee_t;
 
+/* ==================== */
 /* ==================== 初始化 ==================== */
 
 /**
@@ -165,6 +166,7 @@ typedef struct
  */
 void referee_init(referee_t *ref, const referee_config_t *cfg);
 
+/* ==================== */
 /* ==================== 接收 ==================== */
 
 /**
@@ -179,6 +181,7 @@ void referee_parse(referee_t *ref, const uint8_t *data, size_t len, uint32_t now
 /** @brief 周期更新：取出 referee_rx_push() 投递的字节并解析（不用环形缓冲时可以不调） */
 void referee_update(referee_t *ref, uint32_t now_ms);
 
+/* ==================== */
 /* ==================== 查询 ==================== */
 
 /** @brief offline_ms 内收到过合法帧 */
@@ -226,6 +229,7 @@ static inline bool referee_id_is_blue(uint16_t robot_id)
   return robot_id >= 101U && robot_id <= 111U;
 }
 
+/* ==================== */
 /* ==================== 发送 ==================== */
 
 /**
@@ -261,6 +265,8 @@ referee_status_t referee_send_map_path(referee_t *ref, const referee_map_data_t 
  */
 referee_status_t referee_send_custom_info(referee_t *ref, uint16_t receiver_id, const uint16_t *utf16,
                                           size_t count);
+
+/* ==================== */
 
 #ifdef __cplusplus
 }

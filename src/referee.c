@@ -32,6 +32,7 @@ REFEREE_STATIC_ASSERT(REFEREE_RX_DATA_MAX <= 0xFFFFU - REFEREE_FRAME_OVERHEAD, "
 #define RING_STORE_RELEASE(p, v) (*(p) = (v))
 #endif
 
+/* ==================== */
 /* ==================== 命令码 → 存储位置 ==================== */
 
 typedef struct
@@ -108,6 +109,7 @@ static void unlock(const referee_t *ref)
   }
 }
 
+/* ==================== */
 /* ==================== 初始化 ==================== */
 
 void referee_init(referee_t *ref, const referee_config_t *cfg)
@@ -133,6 +135,7 @@ void referee_init(referee_t *ref, const referee_config_t *cfg)
   }
 }
 
+/* ==================== */
 /* ==================== 拆帧 ==================== */
 
 /** @brief 丢掉前 n 个字节，再丢到下一个 SOF 为止 */
@@ -311,6 +314,7 @@ void referee_update(referee_t *ref, uint32_t now_ms)
 #endif
 }
 
+/* ==================== */
 /* ==================== 查询 ==================== */
 
 bool referee_is_online(const referee_t *ref, uint32_t now_ms)
@@ -407,6 +411,7 @@ uint16_t referee_client_id_of(uint8_t robot_id)
   return 0U;
 }
 
+/* ==================== */
 /* ==================== 发送 ==================== */
 
 size_t referee_pack(uint8_t *out, size_t cap, uint16_t cmd_id, const void *data, uint16_t len, uint8_t seq)
@@ -569,3 +574,5 @@ referee_status_t referee_send_custom_info(referee_t *ref, uint16_t receiver_id, 
   }
   return send_frame(ref, REFEREE_CMD_CUSTOM_INFO, body, (uint16_t)sizeof(referee_custom_info_t));
 }
+
+/* ==================== */

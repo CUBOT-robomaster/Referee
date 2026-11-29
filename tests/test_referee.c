@@ -113,6 +113,7 @@ static referee_robot_status_t sample_status(uint8_t id)
   return st;
 }
 
+/* ==================== */
 /* ==================== CRC ==================== */
 
 static uint8_t crc8_bitwise(const uint8_t *p, size_t n)
@@ -172,6 +173,7 @@ static void test_crc(void)
   CHECK(!referee_crc16_verify(f, sizeof(f)));
 }
 
+/* ==================== */
 /* ==================== 收 ==================== */
 
 static void test_roundtrip(void)
@@ -455,6 +457,7 @@ static void test_ring(void)
 #endif
 }
 
+/* ==================== */
 /* ==================== 发 ==================== */
 
 /** 用另一个实例把发出去的字节解析回来 */
@@ -564,6 +567,7 @@ static void test_send(void)
   CHECK_EQ(referee_send(&ro, 0x0310, payload, 3), REFEREE_ERR_NO_WRITER);
 }
 
+/* ==================== */
 /* ==================== UI ==================== */
 
 /** 协议表 1-27 原样的位段结构体（GCC 小端），作为编码的参照 */
@@ -726,3 +730,5 @@ int main(void)
   printf("referee_test: %d 项检查，%d 项失败\n", g_checks, g_failures);
   return g_failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }
+
+/* ==================== */

@@ -44,6 +44,7 @@ extern "C" {
 #define REFEREE_STATIC_ASSERT(cond, msg) _Static_assert(cond, msg)
 #endif
 
+/* ==================== */
 /* ==================== 帧格式（表 1-2 ~ 表 1-4） ==================== */
 
 #define REFEREE_SOF           0xA5U
@@ -64,6 +65,7 @@ typedef struct REFEREE_PACKED
   uint8_t  crc8;        /**< 帧头 CRC8 */
 } referee_frame_header_t;
 
+/* ==================== */
 /* ==================== 命令码（表 1-5） ==================== */
 
 typedef enum
@@ -109,6 +111,7 @@ typedef enum
   REFEREE_CMD_RADAR_ENEMY_KEY       = 0x0A06,
 } referee_cmd_id_t;
 
+/* ==================== */
 /* ==================== ID 编号（附录二） ==================== */
 
 typedef enum
@@ -149,6 +152,7 @@ typedef enum
   REFEREE_ID_SERVER = 0x8080, /**< 裁判系统服务器（哨兵 / 雷达自主决策指令的接收者） */
 } referee_id_t;
 
+/* ==================== */
 /* ==================== 位段工具 ==================== */
 
 /** @brief 取 word 的 [lo, lo + width) 位 */
@@ -170,6 +174,7 @@ static inline uint64_t referee_bits_set(uint64_t word, unsigned lo, unsigned wid
 /** @brief 按位段描述符写值，返回新字（uint64_t，按原字宽度强转回去） */
 #define REFEREE_SET(word, field, value) referee_bits_set((uint64_t)(word), field, (uint64_t)(value))
 
+/* ==================== */
 /* ==================== 常规链路：服务器 / 主控模块 → 机器人 ==================== */
 
 /* ---------- 0x0001 比赛状态（表 1-6） ---------- */
@@ -522,6 +527,7 @@ typedef struct REFEREE_PACKED
 #define REFEREE_RADAR_INFO2_FORTIFY_ACTIVE    0U, 1U /**< 存在生效中的装甲加固区域 */
 #define REFEREE_RADAR_INFO2_FORTIFY_CHANCES   1U, 3U /**< 剩余装甲加固机会数 */
 
+/* ==================== */
 /* ==================== 0x0301 机器人交互（表 1-25） ==================== */
 
 /** @brief 机器人交互整包上限 127 字节，内容数据段最多 112 字节 */
@@ -660,6 +666,7 @@ typedef struct REFEREE_PACKED
   uint16_t fortify_center_y;  /**< mm */
 } referee_radar_cmd_t;
 
+/* ==================== */
 /* ==================== 小地图（1.3） ==================== */
 
 /* ---------- 0x0303 选手端小地图下发（表 1-35） ---------- */
@@ -736,6 +743,7 @@ typedef struct REFEREE_PACKED
   uint8_t  user_data[30]; /**< UTF-16（小端），最多 15 个字符 */
 } referee_custom_info_t;
 
+/* ==================== */
 /* ==================== 图传链路（1.4） ==================== */
 
 #define REFEREE_CUSTOM_DATA_TO_CLIENT_LEN   300U
@@ -753,6 +761,7 @@ typedef struct REFEREE_PACKED
   uint8_t data[REFEREE_CUSTOM_DATA_FROM_CLIENT_LEN];
 } referee_robot_custom_data_t;
 
+/* ==================== */
 /* ==================== 雷达无线链路（1.5，信号发射源 → 雷达） ==================== */
 
 /** @brief 0x0A01 对方机器人位置 (cm)（表 1-41） */
@@ -843,6 +852,7 @@ typedef struct REFEREE_PACKED
   uint8_t key[6]; /**< ASCII 字母或数字 */
 } referee_radar_enemy_key_t;
 
+/* ==================== */
 /* ==================== 长度静态检查（与表 1-5 的数据段长度一致） ==================== */
 
 REFEREE_STATIC_ASSERT(sizeof(referee_frame_header_t) == REFEREE_HEADER_LEN, "frame_header");
@@ -882,6 +892,8 @@ REFEREE_STATIC_ASSERT(sizeof(referee_radar_enemy_allowance_t) == 10, "0x0A03");
 REFEREE_STATIC_ASSERT(sizeof(referee_radar_enemy_macro_t) == 12, "0x0A04");
 REFEREE_STATIC_ASSERT(sizeof(referee_radar_enemy_buff_t) == 47, "0x0A05");
 REFEREE_STATIC_ASSERT(sizeof(referee_radar_enemy_key_t) == 6, "0x0A06");
+
+/* ==================== */
 
 #ifdef __cplusplus
 }

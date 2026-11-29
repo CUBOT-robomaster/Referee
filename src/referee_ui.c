@@ -197,6 +197,7 @@ referee_figure_t referee_ui_delete(const char *name, uint8_t layer)
   return base(name, REFEREE_FIGURE_OP_DELETE, REFEREE_FIGURE_LINE, layer, REFEREE_COLOR_TEAM, 0U, 0U, 0U);
 }
 
+/* ==================== */
 /* ==================== 发送 ==================== */
 
 /** @return 本机选手端 ID；不知道本机 ID 或没有选手端返回 0 */
@@ -302,3 +303,5 @@ referee_status_t referee_ui_send_delete_layer(referee_t *ref, referee_layer_dele
   return referee_interaction_commit(ref, REFEREE_SUB_LAYER_DELETE, client,
                                     (uint16_t)sizeof(referee_interaction_layer_delete_t));
 }
+
+/* ==================== */
